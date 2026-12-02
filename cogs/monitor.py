@@ -584,8 +584,8 @@ class Monitor(commands.Cog, name="monitor"):
 
     async def challenge_finish_point_distribution(self, winner, loser, for_pp):
         try:
-            winner_id = self.db_handler.get_discord_id(winner)
-            loser_id = self.db_handler.get_discord_id(loser)
+            winner_id = await self.db_handler.get_discord_id(winner)
+            loser_id = await self.db_handler.get_discord_id(loser)
             message1 = f"{for_pp} awarded to winner {winner_id} for challenge {winner_id} vs {loser_id}!\n"
             message2 = f"{for_pp / 2} taken from loser {loser_id} for challenge {winner_id} vs {loser_id}!\n"
             response1 = await self.db_handler.add_points(
