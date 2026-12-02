@@ -122,10 +122,10 @@ class Monitor(commands.Cog, name="monitor"):
                         f"> **Seasonal Points:** {seasonal_points}"
                     )
 
-                    message1 = {
+                    message1 = (
                         f"Awarded 100 points to player <@{discord_id}>\n"
                         f"Weekly Winner from {a_league}\n"
-                    }
+                    )
                     await self.log_handler.report_points(message1)
                     try:
                         await channel.send(content=message)
@@ -592,7 +592,7 @@ class Monitor(commands.Cog, name="monitor"):
                 for_pp, reason=message1, osu_uname=winner
             )
             response2 = await self.db_handler.add_points(
-                -int(round(for_pp / 2)), reasone=message2, osu_uname=loser
+                -int(round(for_pp / 2)), reason=message2, osu_uname=loser
             )
             if response1 and response2:
                 return True
