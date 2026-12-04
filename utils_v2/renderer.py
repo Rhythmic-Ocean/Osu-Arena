@@ -157,9 +157,9 @@ class ProfileRenderer(BaseRenderer):
 
 class ScoreRenderer(BaseRenderer):
     GRADE_EMOJIS = {
-        "XH": "<:XH:1449232200368259265>",
-        "X": "<:X_:1449232164771332096>",
-        "SH": "<:SH:1449232118751297670>",
+        "SILVER_SS": "<:XH:1449232200368259265>",
+        "SS": "<:X_:1449232164771332096>",
+        "SILVER_S": "<:SH:1449232118751297670>",
         "S": "<:S_:1449232073779974194>",
         "A": "<:A_:1449231818392998030>",
         "B": "<:B_:1449231894368485528>",
@@ -233,7 +233,12 @@ class ScoreRenderer(BaseRenderer):
             embed.set_thumbnail(url=beatmapset.covers.list_2x)
 
     def _build_description(self, embed: discord.Embed, beatmap, stats: dict):
-        grade = self.GRADE_EMOJIS.get(stats["rank"], "❓")
+        rank_str = (
+            stats["rank"].value
+            if hasattr(stats["rank"], "value")
+            else str(stats["rank"])
+        )
+        grade = self.GRADE_EMOJIS.get(rank_str, "❓")
         mods = self.format_mods(stats["mods"])
         time = self.format_relative_time(stats["date"])
         length = self.format_duration(beatmap.total_length)

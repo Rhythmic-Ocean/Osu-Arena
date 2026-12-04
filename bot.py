@@ -121,4 +121,4 @@ class OsuArena(commands.Bot):
 if __name__ == "__main__":
     log_handler = LogHandler()
     bot = OsuArena(log_handler)
-    bot.run(ENV.DISCORD_TOKEN, log_handler=None, log_level=logging.DEBUG)
+    bot.run(ENV.DISCORD_TOKEN, log_level=logging.WARNING)
