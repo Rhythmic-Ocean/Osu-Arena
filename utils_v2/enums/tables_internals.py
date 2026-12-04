@@ -37,6 +37,7 @@ class DiscordOsuColumn(StrEnum):
     FUTURE_LEAGUE = "future_league"
     DISCORD_ID = "discord_id"
     II = "ii"
+    CREATED_AT = "created_at"
     TOP_PLAY_MAP = "top_play_map"
     TOP_PLAY_PP = "top_play_pp"
     TOP_PLAY_DATE = "top_play_date"
